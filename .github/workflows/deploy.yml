@@ -25,6 +25,9 @@ jobs:
           cp index.html index.js index.pck index.png index.icon.png index.apple-touch-icon.png index.audio.worklet.js index.audio.position.worklet.js .nojekyll _site/
           gzip -dc index.wasm.gz > _site/index.wasm
           test -s _site/index.wasm
+          REV=$(git rev-parse --short HEAD)
+          cp index.pck "_site/index-$REV.pck"
+          sed -i "s/\"index.pck\":/\"index-$REV.pck\":/;s/\"executable\":\"index\"/\"executable\":\"index\",\"mainPack\":\"index-$REV.pck\"/" _site/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
